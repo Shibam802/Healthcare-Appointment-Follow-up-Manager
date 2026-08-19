@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10231d" />
+    <title>Careloop — Appointment & Follow-up Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark">✦</span><span>careloop<small>practice console</small></span></a>
+        <nav>
+          <button class="nav-link active" data-view="dashboard"><span>▦</span>Overview</button>
+          <button class="nav-link" data-view="appointments"><span>◷</span>Appointments</button>
+          <button class="nav-link" data-view="patients"><span>♙</span>Patients</button>
+          <button class="nav-link" data-view="followups"><span>↗</span>Follow-ups <b id="followupCount">0</b></button>
+        </nav>
+        <div class="sidebar-note"><span>●</span><p><strong>Care rhythm</strong><br/>Small, timely touches build trusted care.</p></div>
+        <div class="profile"><div class="avatar">AS</div><div><strong>Dr. A. Shah</strong><small>Family medicine</small></div><button aria-label="Profile options">···</button></div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div class="mobile-brand">✦ careloop</div>
+          <label class="search"><span>⌕</span><input id="searchInput" placeholder="Search patients, appointments..." /></label>
+          <div class="top-actions"><button class="icon-button" id="themeButton" aria-label="Toggle theme">☼</button><button class="icon-button notification" aria-label="Notifications">♧<i></i></button><button class="new-button" id="openBooking">+ New appointment</button></div>
+        </header>
+
+        <section id="dashboard" class="view active">
+          <div class="welcome"><div><p class="eyebrow">WEDNESDAY, 19 AUGUST</p><h1>Good morning, Dr. Shah.</h1><p>Here’s the shape of your day — steady, focused, and full of care.</p></div><button class="day-button" id="todayButton">Today <span>⌄</span></button></div>
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="dashboard-grid">
+            <section class="panel schedule-panel"><div class="panel-header"><div><p class="eyebrow">YOUR DAY</p><h2>Today’s schedule</h2></div><button class="text-button" data-view-target="appointments">See calendar →</button></div><div id="scheduleList" class="schedule-list"></div></section>
+            <section class="panel attention-panel"><div class="panel-header"><div><p class="eyebrow">CARE SIGNALS</p><h2>Needs your attention</h2></div><span class="signal-dot"></span></div><div id="attentionList"></div><button class="full-text-button" data-view-target="followups">View all follow-ups <span>→</span></button></section>
+          </div>
+          <section class="panel pulse-panel"><div><p class="eyebrow">PRACTICE PULSE</p><h2>Continuity, not just visits.</h2><p>A view of the care moments your patients remember.</p></div><div class="pulse-metrics"><div><strong id="careScore">92%</strong><span>care continuity</span></div><div><strong>4.8<span>/5</span></strong><span>patient experience</span></div><div><strong>18</strong><span>follow-ups completed</span></div></div><div class="pulse-art"><span class="ring ring-1"></span><span class="ring ring-2"></span><span class="spark">✦</span></div></section>
+        </section>
+
+        <section id="appointments" class="view"><div class="page-heading"><div><p class="eyebrow">SCHEDULE</p><h1>Appointments</h1><p>Keep every consultation calm, prepared, and on time.</p></div><button class="new-button" id="openBooking2">+ New appointment</button></div><div class="panel filter-panel"><div class="filter-tabs"><button class="filter-tab active" data-filter="all">All</button><button class="filter-tab" data-filter="today">Today</button><button class="filter-tab" data-filter="upcoming">Upcoming</button></div><label class="small-search">⌕ <input id="appointmentSearch" placeholder="Filter by name or service" /></label></div><div class="panel table-panel"><div class="table-head"><span>TIME</span><span>PATIENT</span><span>VISIT</span><span>STATUS</span><span></span></div><div id="appointmentTable"></div></div></section>
+
+        <section id="patients" class="view"><div class="page-heading"><div><p class="eyebrow">PEOPLE</p><h1>Patients</h1><p>Every record holds the context for a better next conversation.</p></div><button class="new-button" id="openPatient">+ Add patient</button></div><div id="patientCards" class="patient-grid"></div></section>
+
+        <section id="followups" class="view"><div class="page-heading"><div><p class="eyebrow">CONTINUITY</p><h1>Follow-ups</h1><p>Make the next right touch easy to see and act on.</p></div><button class="new-button" id="openFollowup">+ Schedule follow-up</button></div><div class="followup-layout"><section class="panel"><div class="panel-header"><h2>Open care loops</h2><span class="soft-pill" id="openLoops">0 open</span></div><div id="followupList"></div></section><aside class="panel insight-card"><p class="eyebrow">WHY IT MATTERS</p><h2>Care feels continuous when it is.</h2><p>Follow-ups turn a completed visit into a relationship. This week, you’re on track to close 82% of care loops.</p><div class="progress"><span></span></div><strong>82% <small>on-time follow-ups</small></strong></aside></div></section>
+      </main>
+    </div>
+
+    <dialog id="bookingDialog"><form method="dialog" id="bookingForm"><div class="modal-head"><div><p class="eyebrow">NEW VISIT</p><h2>Book an appointment</h2></div><button class="close" value="cancel">×</button></div><div class="form-grid"><label>Patient name<input required name="name" placeholder="e.g. Maya Chen" /></label><label>Appointment type<select name="type"><option>General consultation</option><option>Follow-up visit</option><option>Annual wellness</option><option>Virtual consultation</option></select></label><label>Date<input required type="date" name="date" /></label><label>Time<input required type="time" name="time" /></label><label>Duration<select name="duration"><option>30 min</option><option>45 min</option><option>60 min</option></select></label><label>Care note<input name="note" placeholder="Optional note" /></label></div><div class="modal-actions"><button class="text-button" value="cancel">Cancel</button><button class="new-button" value="default">Save appointment</button></div></form></dialog>
+    <dialog id="patientDialog"><form method="dialog" id="patientForm"><div class="modal-head"><div><p class="eyebrow">NEW PATIENT</p><h2>Add patient</h2></div><button class="close" value="cancel">×</button></div><div class="form-grid"><label>Full name<input required name="name" placeholder="Patient name" /></label><label>Age<input required type="number" min="0" name="age" placeholder="Age" /></label><label>Primary concern<input required name="concern" placeholder="e.g. Preventive care" /></label><label>Phone<input name="phone" placeholder="Phone number" /></label></div><div class="modal-actions"><button class="text-button" value="cancel">Cancel</button><button class="new-button" value="default">Add patient</button></div></form></dialog>
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
