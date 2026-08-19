@@ -1,0 +1,2 @@
+import express from 'express';import helmet from 'helmet';import cors from 'cors';import routes from './routes/index.js';import {errorHandler,notFound} from './middleware/error.js';
+export const app=express();app.use(helmet());app.use(cors({origin:(process.env.CLIENT_URL||'http://localhost:5173').split(','),credentials:true}));app.use(express.json({limit:'1mb'}));app.get('/health',(_req,res)=>res.json({success:true,message:'Careloop API healthy'}));app.use('/api',routes);app.use(notFound);app.use(errorHandler);

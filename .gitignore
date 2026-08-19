@@ -6,3 +6,6 @@ Thumbs.db
 # Local environment files
 .env
 .env.*
+node_modules/
+client/dist/
+coverage/

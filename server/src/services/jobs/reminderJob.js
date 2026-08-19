@@ -1,0 +1,2 @@
+import cron from 'node-cron';import {Medication,Notification} from '../../models/index.js';
+export function startJobs(){cron.schedule('*/15 * * * *',async()=>{try{const meds=await Medication.find({active:true,nextReminderAt:{$lte:new Date()}});for(const med of meds){await Notification.create({recipient:med._id,type:'MEDICATION_REMINDER',title:'Medication reminder',message:`Time for ${med.name}`});med.nextReminderAt=new Date(Date.now()+8*3600e3);await med.save()}}catch(e){console.warn('Reminder job retry:',e.message)}});console.log('Reminder job scheduled')}

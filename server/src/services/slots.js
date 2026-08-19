@@ -1,0 +1,3 @@
+const toMinutes=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};const fromMinutes=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
+export function generateSlots({startTime,endTime,slotDuration,date,workingDays,bookedTimes=[],isLeave=false,now=new Date()}){if(isLeave||!workingDays.includes(new Date(`${date}T12:00:00`).getDay()))return [];let slots=[];for(let t=toMinutes(startTime);t+slotDuration<=toMinutes(endTime);t+=slotDuration){const time=fromMinutes(t);if(!bookedTimes.includes(time)&&new Date(`${date}T${time}:00`)>now)slots.push(time)}return slots}
+export const endFor=(start,duration)=>fromMinutes(toMinutes(start)+duration);

@@ -1,0 +1,1 @@
+import {CalendarEvent} from '../../models/index.js';export async function createCalendarEvent(appointment){const event=await CalendarEvent.create({appointment:appointment._id,user:appointment.patient,status:'pending'});if(!process.env.GOOGLE_CLIENT_ID){event.status='not_configured';await event.save();return event}event.status='retry_required';await event.save();return event}

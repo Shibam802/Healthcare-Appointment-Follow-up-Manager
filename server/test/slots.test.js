@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {generateSlots,endFor} from '../src/services/slots.js';
+const base={startTime:'09:00',endTime:'10:30',slotDuration:30,date:'2026-08-24',workingDays:[1],now:new Date('2026-08-20')};
+test('generates slots inside working hours',()=>assert.deepEqual(generateSlots(base),['09:00','09:30','10:00']));test('excludes booked slots and leave days',()=>{assert.deepEqual(generateSlots({...base,bookedTimes:['09:30']}),['09:00','10:00']);assert.deepEqual(generateSlots({...base,isLeave:true}),[])});test('calculates appointment end time',()=>assert.equal(endFor('09:30',30),'10:00'));
