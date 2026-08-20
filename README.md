@@ -65,6 +65,8 @@ server/      # API, data models, security, and jobs
 docs/        # Engineering documentation
 ```
 
+## Live website:https://medassist-ai.netlify.app/medassist
+
 ## Deployment
 
 Deploy `client/` to Vercel with `npm run build --workspace client`. Deploy `server/` to Render or Railway with `npm start --workspace server`, provision MongoDB Atlas, and set all `.env.example` variables in the platform dashboard. Configure `CLIENT_URL` and `SERVER_URL` to the deployed URLs.
